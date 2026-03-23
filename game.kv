@@ -1,0 +1,26 @@
+#:set padding 20
+<Tile>:
+    canvas:
+        Color:
+            rgb: self.color
+
+        BorderImage:
+            pos: self.pos
+            size: self.size
+            # 此处无需修改，因为Tile的BorderImage路径已在Python代码中通过cell_image_path指定
+            source: 'cell.png'
+    Label:          # 添加一个标签
+        pos: root.pos       # 设置位置
+        size: root.size     # 设置大小
+        bold: True          # 使用黑体
+        color: root.number_color        # 设置颜色
+        font_size: root.font_size       # 设置字体大小
+        text: str(root.number)          # 设置标签的文本
+
+FloatLayout:
+    Board:
+        id: board
+        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+        size_hint: (None, None)
+        center: root.center
+        size: [min(root.width, root.height) - 2 * padding] * 2
